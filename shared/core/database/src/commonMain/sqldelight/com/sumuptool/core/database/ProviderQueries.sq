@@ -1,0 +1,6 @@
+-- Single-row provider lookups.
+selectProviderById:
+SELECT * FROM providers WHERE id = ? LIMIT 1;
+
+selectEnabledProvidersOrdered:
+SELECT * FROM providers WHERE enabled = 1 ORDER BY position ASC, name ASC;

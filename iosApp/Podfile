@@ -1,0 +1,19 @@
+name: SumUpTool
+description: AI-powered content summarizer for iOS
+author: SumUpTool
+version: 1.0.0
+homepage: https://sumuptool.app
+license: MIT
+
+platform :ios, '15.0'
+use_frameworks!
+inhibit_all_warnings!
+
+target 'SumUpTool' do
+  use_native_modules!
+end
+
+# Workaround: ensure we link the KMP shared framework produced by the :shared aggregate task.
+script_phase :name => 'Kotlin Shared Framework',
+              :script => 'cp -R "${PODS_ROOT}/../../build/xcode-frameworks/universal/debug/Shared.framework" "${BUILT_PRODUCTS_DIR}"',
+              :execution_position => :before_compile

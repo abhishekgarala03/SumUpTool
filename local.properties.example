@@ -1,0 +1,4 @@
+# Local properties example - copy to local.properties and customize.
+sdk.dir=/path/to/your/Android/sdk
+# Optional: keep keys out of repo
+SUMUP_OPENAI_API_KEY=
